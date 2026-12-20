@@ -1,7 +1,7 @@
 namespace os_load;
 
 import std;
-import .internal.core;
+import .internal.os_load_core;
 
 struct LoadSnapshot {
     ok:            bool = false,
@@ -24,7 +24,7 @@ fn load_average(supported: bool, cores: i64, load1_x100: i64, load5_x100: i64, l
     if cores <= 0 || load1_x100 < 0 || load5_x100 < 0 || load15_x100 < 0 {
         return LoadSnapshot { ok: false, rc: 2, .. };
     }
-    let per_core_x100 = core::per_core(load1_x100, cores);
+    let per_core_x100 = os_load_core::per_core(load1_x100, cores);
     let overloaded = per_core_x100 > 100;
     return LoadSnapshot {
         ok:            true,
