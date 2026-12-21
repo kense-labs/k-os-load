@@ -11,13 +11,13 @@ struct LoadSnapshot {
     overloaded:    bool = false,
 }
 
-fn load_diagnostic(rc: i64) -> const u8[:] {
+inline fn load_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "load average unavailable on this platform"; }
     return "invalid cpu core count or negative load sample";
 }
 
-fn load_average(supported: bool, cores: i64, load1_x100: i64, load5_x100: i64, load15_x100: i64) -> LoadSnapshot {
+inline fn load_average(supported: bool, cores: i64, load1_x100: i64, load5_x100: i64, load15_x100: i64) -> LoadSnapshot {
     if !supported {
         return LoadSnapshot { ok: false, rc: 1, .. };
     }
